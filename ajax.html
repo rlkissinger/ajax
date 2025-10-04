@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button id="button">Get Text</button>
+    <script>
+      document.getElementById("button").addEventListener("click", loadText);
+      function loadText() {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "sample.txt", true);
+
+        console.log("READYSTATE: ", xhr.readyState);
+
+        xhr.onprogress = function () {
+          console.log("READYSTATE: ", xhr.readyState);
+        };
+
+        xhr.onload = function () {
+          if (this.status === 200) {
+            console.log(this.responseText);
+          } else if (this.status === 404) {
+            console.log("Not Found");
+          }
+        };
+
+        xhr.onerror = function () {
+          console.log("Request Error...");
+        };
+
+        xhr.onreadystatechange = function () {
+          if (this.readyState === 4 && this.status === 200) {
+            console.log(this.responseText);
+          }
+        };
+        xhr.send();
+      }
+    </script>
+  </body>
+</html>
